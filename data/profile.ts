@@ -2,7 +2,7 @@ export const aegis = {
   title: "Aegis",
   slug: "aegis-cloud",
   demo: "https://dhyeysanghvi15.github.io/aegis-cloud/",
-  summary: "Investigate synthetic AWS and Azure bills, separate traffic growth from higher unit costs and choose fixes within a budget.",
+  summary: "Distinguish launch traffic from unauthorized GPU use in a simulated AWS and Azure environment. Compare billing and access records, then choose fixes within budget.",
   problem: "A bigger cloud bill could mean a successful product launch or an unauthorized GPU deployment.",
   approach: "I trained a separate ridge regression for each of 12 workloads on 106 days of synthetic data. I held out the final 14 days to measure how much extra spend came from demand and how much came from cost per unit.",
   security: "The analyst proposes a change. Open Policy Agent checks who can review it, and PostgreSQL records the votes. A change to the evidence invalidates a pending proposal.",

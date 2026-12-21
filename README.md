@@ -22,7 +22,10 @@ Edit the following in `data/profile.ts`.
 
 ## GitHub repositories
 
-The homepage highlights Relay and three recent projects. [Projects](/app/projects/page.tsx)
+The homepage and [Projects](/app/projects/page.tsx) feature [Aegis](https://dhyeysanghvi15.github.io/aegis-cloud/).
+The card compares 14 days of simulated cloud spend with the baseline, using the
+[demo snapshot](https://github.com/dhyeysanghvi15/aegis-cloud/blob/main/web/public/snapshot.json).
+The homepage also shows Relay and two recent projects. The full project grid
 lists every public repository owned by the account in `profile.contact.github`,
 including forks, archives, the profile and this site. Matching case studies share a
 card with their repository. Other case studies stay available without a source link.

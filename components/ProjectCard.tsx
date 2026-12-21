@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { aegis } from "@/data/profile";
 import { getProjects, owner, relay, type Project } from "@/lib/projects";
 import styles from "./ProjectCard.module.css";
 
@@ -23,35 +24,57 @@ export function ProjectLinks({ project }: { project: Project }) {
   );
 }
 
-function RelayArtwork() {
+// Dec 7–20, 2026 from Aegis web/public/snapshot.json. Each pair holds
+// the daily baseline and observed spend across all 12 workloads in USD cents.
+const cloudSpend = [
+  [2140060, 3831294], [2286938, 4091530], [2245193, 4000828],
+  [2352745, 4211624], [2414709, 4342510], [1851644, 3293853],
+  [1853305, 3292764], [2147849, 3853162], [2294727, 4115762],
+  [2252982, 4038436], [2360533, 4240899], [2422498, 4372916],
+  [1859431, 3308602], [1861096, 3310517]
+] as const;
+
+function AegisArtwork() {
+  const baseline = cloudSpend.reduce((sum, day) => sum + day[0], 0);
+  const total = cloudSpend.reduce((sum, day) => sum + day[1], 0);
+  const money = (cents: number) => (cents / 100).toLocaleString("en-US", {
+    style: "currency", currency: "USD", maximumFractionDigits: 0
+  });
+  const height = (cents: number) => 114 * cents / 4500000;
+
   return (
-    <div className={styles.art} aria-hidden="true">
-      <svg viewBox="0 0 364 172" fill="none">
-        {[30, 86, 142].map((y, i) => (
-          <g key={y} transform={`translate(0 ${y})`}>
-            <path d="M5 0H359" stroke="#93cec5" strokeOpacity=".25" strokeDasharray="3 5" />
-            {Array.from({ length: 11 }, (_, j) => {
-              const missing = i === 1 && j > 3 && j < 7;
-              const replay = i === 2 && j > 3 && j < 7;
-              return <rect key={j} x={19+j*30} y={-8} width="22" height="16" rx="4"
-                stroke={missing ? "#f5b576" : "none"} strokeDasharray="3 2"
-                fill={missing ? "none" : replay ? "#f5b576" : "#79d6c5"} opacity={0.5+(j%4)*0.16}/>;
-            })}
+    <figure className={styles.art}>
+      <figcaption>Simulated cloud spend · Dec 7–20</figcaption>
+      <div className={styles.total}>
+        <strong>{money(total)}</strong>
+        <span>+{Math.round((total / baseline - 1) * 100)}% vs baseline</span>
+      </div>
+      <svg viewBox="0 0 336 122" fill="none" role="img"
+        aria-label="Daily spend exceeded the baseline on all 14 days, peaking on December 18.">
+        {[8, 44, 80, 116].map(y =>
+          <path key={y} d={`M0 ${y}H336`} stroke="#93cec5" strokeOpacity=".2" strokeDasharray="3 4" />
+        )}
+        {cloudSpend.map(([expected, actual], i) => (
+          <g key={i} transform={`translate(${i * 24 + 4} 116)`}>
+            <rect y={-height(expected)} width="16" height={height(expected)} rx="2" fill="#79d6c5"/>
+            <rect y={-height(actual)} width="16" height={height(actual - expected) - 2} rx="2" fill="#f5b576"/>
           </g>
         ))}
-        <path d="M180 99v27m-5-5 5 5 5-5" stroke="#f5b576" strokeWidth="1.5"/>
       </svg>
-      <div><span>Ingest</span><span>Detect gaps</span><span>Replay</span></div>
-    </div>
+      <div className={styles.legend}>
+        <span>Baseline <b>{money(baseline)}</b></span>
+        <span>Extra spend <b>{money(total - baseline)}</b></span>
+      </div>
+    </figure>
   );
 }
 
 export function ProjectCard({ project }: { project: Project }) {
-  const featured = project.repo?.name === relay;
+  const featured = project.repo?.name === aegis.slug;
   const { repo, slug, title, summary, stack } = project;
   return (
     <article className={`project-card ${styles.card} ${featured ? styles.featured : ""}`}>
-      {featured && <RelayArtwork />}
+      {featured && <AegisArtwork />}
       <div className="project-card-body">
         <p className="eyebrow">{featured ? "Featured project" : slug ? "Case study" : repo?.name || "Public repository"}</p>
         <h3>
@@ -67,11 +90,12 @@ export function ProjectCard({ project }: { project: Project }) {
 
 export async function ProjectGrid({ preview = false }: { preview?: boolean }) {
   const { projects, fallback } = await getProjects();
-  const spotlight = projects.find(p => p.repo?.name === relay);
+  const spotlight = projects.find(p => p.repo?.name === aegis.slug);
   const rest = projects.filter(p => p !== spotlight && p.repo);
-  // Keep the profile and site source accessible alongside all other repositories.
-  const isMeta = (p: Project) => Number(p.repo?.name === "Portfolio" || p.repo?.name === owner);
-  rest.sort((a, b) => isMeta(a) - isMeta(b));
+  // Keep Relay beside Aegis, then preserve recency, with profile and site source last.
+  const rank = ({ repo }: Project) =>
+    repo?.name === relay ? -1 : Number(repo?.name === "Portfolio" || repo?.name === owner);
+  rest.sort((a, b) => rank(a) - rank(b));
   const studies = projects.filter(p => !p.repo);
   const count = rest.length + Number(!!spotlight);
   return (
