@@ -2,11 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { profile } from "@/data/profile";
 
+import { getProjects } from "@/lib/projects";
+import { ProjectLinks } from "@/components/ProjectCard";
+export const revalidate = 300;
+
 export function generateStaticParams() {
   return profile.projects.map((project) => ({ slug: project.slug }));
 }
 
-export default function ProjectDetailPage({
+export default async function ProjectDetailPage({
   params
 }: {
   params: { slug: string };
@@ -17,6 +21,8 @@ export default function ProjectDetailPage({
     notFound();
   }
 
+  const listing = (await getProjects()).projects.find(p => p.slug === project.slug);
+
   return (
     <main id="content" className="mx-auto max-w-4xl px-4 py-20">
       <Link href="/projects" className="text-link inline-block mb-8">← All projects</Link>
@@ -26,6 +32,7 @@ export default function ProjectDetailPage({
       </h1>
       <p className="mt-4 text-lg text-muted">{project.summary}</p>
 
+      {listing?.repo && <ProjectLinks project={{ ...listing, slug: undefined }} />}
       <div className="mt-8 tag-row">{project.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
       <div className="mt-10 grid gap-8">
         <section className="glass rounded-2xl border border-border p-6">

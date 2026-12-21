@@ -13,22 +13,34 @@ Visit `http://localhost:3000`.
 
 ## Where to edit content
 
-All content lives in `data/profile.ts`.
+Edit the following in `data/profile.ts`.
 
 - Name, contact, positioning, education
 - Experience timeline and metrics
 - Projects (case studies)
-- Skills & featured GitHub repositories (also auto-fills from GitHub)
+- Skills and the public GitHub profile URL
 
 ## GitHub repositories
 
-The “Repositories” section pulls your public repos from the GitHub API on page load, so new repos show up automatically without redeploying (it also includes public repos from your public GitHub organizations).
+The homepage highlights Relay and three recent projects. [Projects](/app/projects/page.tsx)
+lists every public repository owned by the account in `profile.contact.github`,
+including forks, archives, the profile and this site. Matching case studies share a
+card with their repository. Other case studies stay available without a source link.
 
-Optional env vars:
+New repositories appear without a commit or redeploy. Next.js revalidates on visits
+after five minutes. Refreshing may initially show the previous version during
+background revalidation. The server pages through GitHub and uses a saved public
+snapshot if a request fails. `lib/projects.ts` contains optional curated captions and
+the snapshot. Future repositories use GitHub names, descriptions, languages, topics
+and HTTPS homepages by default. Set the optional server-only `GITHUB_TOKEN` to
+increase rate limits. The feed remains scoped to the profile’s public repositories.
 
-- `NEXT_PUBLIC_GITHUB_USERNAME` — override the username inferred from `profile.contact.github`
-- `GITHUB_USERNAME` — server-side username override for `/api/github/repos`
-- `GITHUB_TOKEN` — strongly recommended; server-side token used by `/api/github/repos` to avoid rate limits and include org repos even when your org membership is private
+Compare `/api/github/repos` with the cards at `/projects`. Run the pagination, filtering
+and URL tests with Node 22.13 or later.
+
+```bash
+node --experimental-strip-types --test tests/public-projects.test.mjs
+```
 
 ## Assets
 

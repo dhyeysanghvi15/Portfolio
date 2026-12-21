@@ -26,7 +26,7 @@ const responses: Record<Command, string[]> = {
     ...Object.keys(profile.skills),
     "Precision telemetry, not just noise."
   ],
-  projects: profile.projects.map((project) => project.title),
+  projects: [],
   contact: [
     `Email: ${profile.contact.email}`,
     `Phone: ${profile.contact.phone}`,
@@ -34,7 +34,7 @@ const responses: Record<Command, string[]> = {
   ]
 };
 
-export function TerminalPanel() {
+export function TerminalPanel({ titles }: { titles: string[] }) {
   const [history, setHistory] = useState<string[]>([
     "Welcome to terminal mode. Type \"help\" to begin."
   ]);
@@ -45,7 +45,7 @@ export function TerminalPanel() {
   const handleSubmit = (value: string) => {
     const command = value.trim().toLowerCase() as Command;
     if (!command) return;
-    const output = responses[command];
+    const output = command === "projects" ? titles : responses[command];
     if (!output) {
       setHistory((prev) => [
         ...prev,
