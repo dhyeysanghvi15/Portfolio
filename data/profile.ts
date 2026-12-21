@@ -23,7 +23,7 @@ export const profile = {
   },
   contact: {
     phone: "+1 623-206-9860",
-    email: "dhyeysanghvi15@gmail.com",
+    email: "sanghvidhyey@gmail.com",
     linkedin: "https://www.linkedin.com/in/dhyeysanghvi/",
     github: "https://github.com/dhyeysanghvi15"
   },
