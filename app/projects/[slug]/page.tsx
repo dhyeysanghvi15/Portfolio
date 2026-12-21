@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { profile } from "@/data/profile";
+import { aegis, profile } from "@/data/profile";
+import { AegisCaseStudy } from "@/components/AegisCaseStudy";
 
 import { getProjects } from "@/lib/projects";
 import { ProjectLinks } from "@/components/ProjectCard";
@@ -8,6 +9,18 @@ export const revalidate = 300;
 
 export function generateStaticParams() {
   return profile.projects.map((project) => ({ slug: project.slug }));
+}
+
+export function generateMetadata({ params }: { params: { slug: string } }) {
+  if (params.slug !== aegis.slug) return {};
+  const title = "Aegis | Cloud cost and security case study by Dhyey Sanghvi";
+  const description = aegis.summary;
+  return {
+    title,
+    description,
+    openGraph: { title, description, url: `https://dhyeysanghvi.com/projects/${aegis.slug}` },
+    twitter: { card: "summary", title, description }
+  };
 }
 
 export default async function ProjectDetailPage({
@@ -22,6 +35,7 @@ export default async function ProjectDetailPage({
   }
 
   const listing = (await getProjects()).projects.find(p => p.slug === project.slug);
+  if (project.slug === aegis.slug) return <AegisCaseStudy repo={listing?.repo} />;
 
   return (
     <main id="content" className="mx-auto max-w-4xl px-4 py-20">

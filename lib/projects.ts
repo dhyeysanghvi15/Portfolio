@@ -1,4 +1,4 @@
-import { profile } from "@/data/profile";
+import { aegis, profile } from "@/data/profile";
 import { fetchRepositories, type Repository } from "./github-projects";
 
 export const owner = profile.contact.github.split("/").filter(Boolean).pop()!;
@@ -8,6 +8,7 @@ export const relay = "relay-telemetry";
 // always determines membership, including removals and newly public repositories.
 const highlights: Array<[string, string, string, string[], string?]> = [
   [relay, "Relay", "Pause an audit log consumer, interrupt a database write and replay the backlog. Relay checks every event against its source to show which records arrived late, went missing or appeared twice.", ["Go", "Kafka", "ClickHouse", "Grafana"], "https://dhyeysanghvi15.github.io/relay-telemetry/"],
+  [aegis.slug, aegis.title, aegis.summary, aegis.stack, aegis.demo],
   ["gatehouse-mcp", "Gatehouse", "See how an MCP gateway applies policy, requires an independent reviewer for sensitive requests and prevents an approved action from running twice.", ["MCP", "OPA", "PostgreSQL"], "https://dhyeysanghvi15.github.io/gatehouse-mcp/"],
   ["HygieiaOS", "HygieiaOS", "A voice-first health companion with offline answers and an encrypted vault for private records.", ["TypeScript", "PWA", "Web Crypto"]],
   ["cloudsentinel", "CloudSentinel", "Review AWS access policies, investigate CloudTrail events and test how a configuration change affects cloud security.", ["Python", "AWS", "IAM"]],
@@ -42,14 +43,15 @@ export function mergeProjects(repositories: Repository[]): Project[] {
   const projects = repositories.map((repo): Project => {
     const key = identifier(repo.name);
     const study = remaining.get(key);
+    const featured = highlights.find(([name]) => name.toLowerCase() === repo.name.toLowerCase());
+    const source = { ...repo, homepage: repo.homepage ?? featured?.[4] };
     if (study) {
       remaining.delete(key);
-      return { ...study, repo };
+      return { ...study, repo: source };
     }
-    const featured = highlights.find(([name]) => name.toLowerCase() === repo.name.toLowerCase());
     const stack = [...new Set([repo.language, ...repo.topics].filter((s): s is string => !!s))];
     return {
-      repo: { ...repo, homepage: repo.homepage ?? featured?.[4] },
+      repo: source,
       title: featured?.[1] || repo.name.replace(/[-_]+/g, " "),
       summary: featured?.[2] || repo.description,
       stack: featured?.[3] || stack

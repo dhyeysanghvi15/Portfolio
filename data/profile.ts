@@ -1,3 +1,17 @@
+export const aegis = {
+  title: "Aegis",
+  slug: "aegis-cloud",
+  demo: "https://dhyeysanghvi15.github.io/aegis-cloud/",
+  summary: "Investigate synthetic AWS and Azure bills, separate traffic growth from higher unit costs and choose fixes within a budget.",
+  problem: "A bigger cloud bill could mean a successful product launch or an unauthorized GPU deployment.",
+  approach: "I trained a separate ridge regression for each of 12 workloads on 106 days of synthetic data. I held out the final 14 days to measure how much extra spend came from demand and how much came from cost per unit.",
+  security: "The analyst proposes a change. Open Policy Agent checks who can review it, and PostgreSQL records the votes. A change to the evidence invalidates a pending proposal.",
+  results: "ClickHouse reconciled 34,560 unique hourly charges to the dashboard across 1,440 workload-days. The two calculations agreed to the cent.",
+  next: "I would pilot Aegis in read-only mode on one service, compare recommendations with the team’s incident records and measure false alarms before considering automation.",
+  stack: ["Go", "Kafka", "Python", "ClickHouse", "PostgreSQL", "Open Policy Agent", "Next.js"],
+  metrics: ["35,244 deliveries", "540 retries", "144 invalid charges", "34,560 unique charges"]
+};
+
 export const profile = {
   name: "Dhyey Sanghvi",
   role: "Cybersecurity Graduate",
@@ -146,6 +160,7 @@ export const profile = {
     }
   ],
   projects: [
+    aegis,
     {
       title: "Healthcare Automation System",
       slug: "healthcare-automation-system",
