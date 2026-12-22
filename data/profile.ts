@@ -58,7 +58,7 @@ export const profile = {
   experience: [
     {
       company: "CloudFountain Inc.",
-      role: "Cybersecurity and AI Engineer Intern",
+      role: "Cybersecurity and AI Engineer",
       location: "Belmont, MA",
       dates: "Jul 2026 - Present",
       tools: [
