@@ -1,11 +1,23 @@
 # Dhyey Sanghvi Portfolio
 
-Designer-grade cybersecurity portfolio built with Next.js App Router, TypeScript, Tailwind CSS, and Framer Motion.
+[Live portfolio](https://dhyeysanghvi.com/) · [Engineering projects](https://dhyeysanghvi.com/projects) · [Résumé](https://dhyeysanghvi.com/resume)
+
+I built this site with Next.js, TypeScript, Tailwind CSS and Framer Motion to connect my security engineering work with source code, interactive demos and case studies.
+
+The project catalog combines curated case studies with public GitHub metadata. The server caches results for five minutes and falls back to a saved snapshot if GitHub is unavailable. This keeps the page available during outages, although the fallback may show older projects.
 
 ## Getting started
 
+Use Node.js 22.13 or later for the site and repository feed tests.
+
 ```bash
-npm install
+git clone https://github.com/dhyeysanghvi15/Portfolio.git
+cd Portfolio
+```
+
+
+```bash
+npm ci
 npm run dev
 ```
 
@@ -22,7 +34,7 @@ Edit the following in `data/profile.ts`.
 
 ## GitHub repositories
 
-The homepage and [Projects](/app/projects/page.tsx) feature [Aegis](https://dhyeysanghvi15.github.io/aegis-cloud/).
+The homepage and [Projects](app/projects/page.tsx) feature [Aegis](https://dhyeysanghvi15.github.io/aegis-cloud/).
 The card compares 14 days of simulated cloud spend with the baseline, using the
 [demo snapshot](https://github.com/dhyeysanghvi15/aegis-cloud/blob/main/web/public/snapshot.json).
 The homepage also shows Relay and two recent projects. The full project grid
@@ -44,11 +56,6 @@ and URL tests with Node 22.13 or later.
 ```bash
 node --experimental-strip-types --test tests/public-projects.test.mjs
 ```
-
-## Assets
-
-- Replace `public/resume.pdf` with the real resume.
-- Replace `public/placeholder.svg` with project screenshots as they become available.
 
 ## Scripts
 
