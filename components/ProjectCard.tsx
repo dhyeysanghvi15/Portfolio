@@ -1,3 +1,4 @@
+import { projectNotes } from "@/data/project-notes";
 import { PipelineGraphic, CreditGraphic, PostureGraphic, CaseGraphic } from "./ProjectGraphics";
 import { VideoLink } from "./ProjectVideo";
 import Link from "next/link";
@@ -15,11 +16,13 @@ function ExternalIcon() {
 
 export function ProjectLinks({ project }: { project: Project }) {
   const { slug, repo, title } = project;
+  const siteLink = repo?.name === "Portfolio" || repo?.name === owner;
   return (
     <div className={styles.actions}>
+      {slug === aegis.slug && <Link href="/projects/aegis-cloud#investigation">Investigate alerts <span aria-hidden="true">→</span></Link>}
       {slug && <Link href={`/projects/${slug}`} aria-label={`Read the ${title} case study`}>Case study →</Link>}
       {repo?.homepage && <a href={repo.homepage} target="_blank" rel="noopener noreferrer"
-        aria-label={`${repo.name.toLowerCase() === "portfolio" ? "Live site" : "Live demo"} for ${title}`}>{repo.name.toLowerCase() === "portfolio" ? "Live site" : "Live demo"} <ExternalIcon /></a>}
+        aria-label={`${siteLink ? "Live site" : "Live demo"} for ${title}`}>{siteLink ? "Live site" : "Live demo"} <ExternalIcon /></a>}
       {repo && <a href={repo.url} target="_blank" rel="noopener noreferrer"
         aria-label={`${repo.name.toLowerCase() === "portfolio" ? "Site source on GitHub" : "GitHub"} for ${title}`}>{repo.name.toLowerCase() === "portfolio" ? "Site source" : "GitHub"} <ExternalIcon /></a>}
     </div>
@@ -74,6 +77,7 @@ function AegisArtwork() {
 export function ProjectCard({ project }: { project: Project }) {
   const featured = project.repo?.name === aegis.slug;
   const { repo, slug, title, summary, stack } = project;
+  const note = repo && projectNotes[repo.name];
   return (
     <article className={`project-card ${styles.card} ${featured ? styles.featured : ""}`}>
       {featured && <AegisArtwork />}
@@ -91,6 +95,13 @@ export function ProjectCard({ project }: { project: Project }) {
         </h3>
         {summary && <p>{summary}</p>}
         {!!stack.length && <div className="tag-row">{stack.slice(0, 4).map(s => <span key={s}>{s}</span>)}</div>}
+        {note && repo && (
+          <details className={styles.note}>
+            <summary>Design trade-off<span className="sr-only"> for {title}</span></summary>
+            <p>{note.decision}</p>
+            <a href={`${repo.url}/blob/main/${note.path}`}>View supporting {note.path.includes("REPORT") ? "report" : "source"} <span aria-hidden="true">→</span></a>
+          </details>
+        )}
         <ProjectLinks project={project} />
       </div>
     </article>

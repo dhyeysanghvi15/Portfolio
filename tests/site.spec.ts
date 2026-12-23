@@ -5,7 +5,9 @@ const studies = ["aegis-cloud", "relay-telemetry", "gatehouse-mcp"];
 const pages = [
   "/", "/projects", "/skills", "/experience", "/education", "/contact", "/resume",
   "/blog", "/blog/safe-agent-retries", "/blog/missing-audit-events", "/blog/cloud-spend-investigations",
-  ...studies.map(slug => "/projects/" + slug), "/projects/eazy-route"
+  ...studies.map(slug => "/projects/" + slug), "/projects/eazy-route",
+  "/projects/healthcare-automation-system", "/projects/face-recognition-attendance-system",
+  "/projects/customer-churn-prediction-system"
 ];
 
 for (const width of [320, 390, 768, 1280]) {
@@ -87,3 +89,51 @@ test("Article filters, RSS and mobile menu", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.locator("#primary-navigation")).toBeHidden();
 });
+
+test("Featured case studies connect the summary, quality evidence and trade-offs", async ({ page }) => {
+  for (const slug of studies) {
+    await page.goto("/projects/" + slug);
+    await expect(page.locator("main header dt")).toHaveText(["The problem", "What I built", "Test result"]);
+    await expect(page.locator("#results dd a")).toHaveCount(3);
+    await expect(page.locator("#results time").first()).toBeVisible();
+    await expect(page.locator("#decisions details")).toHaveCount(2);
+    await page.locator("#decisions summary").last().press("Enter");
+    await expect(page.locator("#decisions details").last().getByRole("link")).toHaveAttribute("href",
+      new RegExp("^https://github.com/dhyeysanghvi15/" + slug + "/blob/"));
+    await expect(page.locator("main #investigation")).toHaveCount(slug === "aegis-cloud" ? 1 : 0);
+  }
+});
+
+for (const width of [360, 1280]) {
+  test("Investigate both cases and replay at " + width + "px", async ({ page }) => {
+    await page.setViewportSize({ width, height: 830 });
+    await page.goto("/");
+    await page.getByRole("link", { name: "Investigate alerts" }).click();
+    await expect(page).toHaveURL(/projects\/aegis-cloud#investigation$/);
+    const panel = page.locator("#investigation");
+    const press = (name: string) => panel.getByRole("button", { name }).press("Enter");
+    await expect(panel.getByRole("status")).toContainText("0 of 2 resolved");
+    await press("Compare timelines");
+    await expect(panel.locator("ol")).toHaveCount(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await press("Return to response");
+    for (const wrong of ["Reverse the capacity change", "Report a confirmed intrusion"]) {
+      await press(wrong);
+      await expect(panel.getByText("Review the evidence")).toBeVisible();
+      await press("Try again");
+    }
+    await press("Reconstruct the audit trail");
+    await expect(panel.getByRole("status")).toContainText("1 of 2 resolved");
+    await press("Review Harbor Archive");
+    for (const wrong of ["Monitor the next bill", "Report a confirmed download"]) {
+      await press(wrong);
+      await expect(panel.getByText("Review the evidence")).toBeVisible();
+      await press("Try again");
+    }
+    await press("Restrict the external reader");
+    await expect(panel.getByRole("status")).toContainText("2 of 2 resolved");
+    await press("Replay investigation");
+    await expect(panel.getByRole("status")).toContainText("0 of 2 resolved");
+    await expect(panel.getByRole("radio").first()).toBeChecked();
+  });
+}

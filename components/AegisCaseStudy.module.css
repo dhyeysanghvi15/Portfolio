@@ -7,11 +7,7 @@ main.study {
 
 .study :is(h1, h2, h3, strong, summary) { color: hsl(var(--text)); }
 .study :is(h1, h2, h3) { line-height: 1.15; letter-spacing: -.04em; }
-.study h1 { font-size: clamp(52px, 6vw, 76px); margin: 8px 0 14px; }
 .study h2 { font-size: clamp(26px, 3.3vw, 36px); margin-bottom: 20px; }
-.hero { margin-block: clamp(28px, 4vw, 44px); max-width: 740px; }
-.hero h1 + p { font-size: clamp(16px, 2vw, 19px); }
-.hero a:last-child { color: hsl(var(--text)); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(26px, 5vw, 62px); }
 .chart {
   color: #c9dedc;
@@ -56,6 +52,5 @@ main.study {
   .pair { grid-template-columns: 1fr; }
   .chart .pair > div + div { padding-top: 24px; border-top: 1px solid #ffffff28; }
   .section { margin-top: 28px; padding-top: 28px; }
-  .hero a { padding-inline: 14px; }
   .section, .explanation { font-size: 15px; }
 }

@@ -230,47 +230,38 @@ export const profile = {
     {
       title: "Healthcare Automation System",
       slug: "healthcare-automation-system",
-      summary: "Multi-role healthcare platform with secure access control and resilient audit trails.",
-      problem: "Manual healthcare workflows created slow record retrieval and higher exposure risk.",
-      approach:
-        "Built role-based access control, strict input validation, and immutable logging for a secure multi-role system.",
-      security:
-        "RBAC, least-privilege policies, and audit logging across all sensitive operations.",
-      results:
-        "Protected 5K+ patient records, improved retrieval speed by 40%, and reduced exposure risk.",
-      next: "Add automated anomaly detection for access patterns and continuous compliance checks.",
-      stack: ["RBAC", "Audit Logging", "SQL", "Access Control"],
-      metrics: ["5K+ records", "40% faster retrieval"]
+      summary: "I documented setup and role-based workflows for a team’s JavaFX healthcare app. Patients, nurses and physicians each get a different view of shared records.",
+      problem: "The same visit record needs to support three different tasks, from checking an appointment to reviewing clinical information.",
+      approach: "Our team used JavaFX and SQLite for a desktop prototype. I documented how to configure it and try each role’s workflow.",
+      security: "SQLite keeps setup simple for a local demonstration. A deployment with real patient data would need a separate privacy review and tests of authorization on every operation.",
+      results: "The prototype provides separate patient, nurse and physician workflows backed by a shared local database.",
+      next: "Test access boundaries with synthetic records, including attempts to access records belonging to another user.",
+      stack: ["Java", "JavaFX", "SQLite"],
+      metrics: ["3 role views", "Team project"]
     },
     {
       title: "Face Recognition Attendance System",
       slug: "face-recognition-attendance-system",
-      summary: "Real-time CNN attendance pipeline optimized for low-latency concurrency.",
-      problem: "Legacy attendance tools struggled with real-time video and concurrent users.",
-      approach:
-        "Designed a CNN-based pipeline with optimized inference and concurrency-safe request handling.",
-      security:
-        "Implemented input validation, rate limiting, and access control for biometric workflows.",
-      results:
-        "Handled 100+ users with latency reduced from 2s to 200ms under concurrency.",
-      next: "Add liveness detection and privacy-preserving embeddings storage.",
-      stack: ["CNN", "OpenCV", "Python", "Concurrency"],
-      metrics: ["100+ users", "2s -> 200ms"]
+      summary: "I built an OpenCV attendance prototype that compares camera frames with enrolled records. It checks for a same-day entry before recording a match.",
+      problem: "A camera can see the same person across many frames, creating repeated attendance entries.",
+      approach: "I compared camera frames with enrolled records in Python and checked PostgreSQL for an existing entry before writing a check-in.",
+      security: "The matching loop processes one check-in per frame, so groups need separate captures. A real deployment would also need consent, retention limits and a manual alternative.",
+      results: "The prototype checks for a previous entry for the same person and day before recording attendance. The check alone cannot prevent a race between two cameras.",
+      next: "Enforce uniqueness in the database and test simultaneous requests from two stations.",
+      stack: ["Python", "OpenCV", "PostgreSQL"],
+      metrics: ["Same-day duplicate check"]
     },
     {
       title: "Customer Churn Prediction System",
       slug: "customer-churn-prediction-system",
-      summary: "ML pipeline with KPI dashboards to recover churn risk and revenue leakage.",
-      problem: "Customer attrition signals were hard to track across disparate systems.",
-      approach:
-        "Built predictive models with feature engineering and automated dashboards for actionable insights.",
-      security:
-        "Applied least-privilege analytics access and data validation for modeling inputs.",
-      results:
-        "Analyzed 50K+ customers and recovered $40K in leakage with Tableau KPIs.",
-      next: "Add drift monitoring and automated model retraining.",
-      stack: ["scikit-learn", "Tableau", "Python", "Feature Engineering"],
-      metrics: ["50K+ customers", "$40K recovered"]
+      summary: "I paired a churn prediction model with a Tableau dashboard so reviewers could compare retention risk across customer groups.",
+      problem: "A team reviewing customer attrition needs to see which groups are at risk and where to focus outreach.",
+      approach: "I built features and predictive models in Python, then used Tableau to compare customer groups. Group summaries are easy to scan, but can hide individual cases.",
+      security: "I used access controls for analytics and checked the data before modeling.",
+      results: "The dashboard brings churn indicators together for review. Measuring the effect of outreach would require comparing retention against a control group.",
+      next: "Add drift monitoring and evaluate outreach outcomes over time.",
+      stack: ["scikit-learn", "Tableau", "Python"],
+      metrics: ["Retention dashboard"]
     }
   ],
   skills: {

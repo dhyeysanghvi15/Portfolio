@@ -1,0 +1,72 @@
+.intro { margin-block: clamp(30px, 4vw, 48px) 0; }
+header.intro h1 {
+  color: hsl(var(--text));
+  font-weight: 600;
+  margin: 8px 0 24px;
+  letter-spacing: -.055em;
+  font-size: clamp(40px, 5.25vw, 68px);
+  line-height: 1.08;
+}
+.brief, .measurements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.brief { gap: clamp(18px, 3vw, 36px); border-top: 1px solid hsl(var(--border)); padding-top: 21px; }
+.brief dt { color: hsl(var(--accent)); font-size: 14px; font-weight: 650; }
+.brief dd { color: hsl(var(--muted)); font-size: 15px; margin-top: 6px; line-height: 1.65; text-wrap: pretty; }
+.actions, .shortcuts, .heading, .activity { display: flex; align-items: center; flex-wrap: wrap; }
+.actions { gap: 10px; margin-block: 26px 22px; }
+.actions a { padding-inline: 17px; gap: 12px; }
+.shortcuts { gap: 0 25px; font-size: 13px; border-block: 1px solid hsl(var(--border)); padding-block: 4px; }
+.shortcuts a { color: hsl(var(--accent)); font-weight: 600; padding-block: 11px; }
+.shortcuts a:hover, .activity a:hover, .measurements a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.results, .decisions { margin-block: clamp(32px, 4vw, 48px); }
+.heading { justify-content: space-between; gap: 8px 18px; margin-bottom: 18px; }
+.results .heading h2, section.decisions h2 {
+  font-size: clamp(23px, 2.35vw, 31px);
+  line-height: 1.22;
+  color: hsl(var(--text));
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+.measurements {
+  background: #eaf3ef;
+  border: 1px solid #c7dbd6;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.measurements > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 20px clamp(17px, 2vw, 26px); gap: 5px; }
+.measurements > div + div { border-left: 1px solid #c7dbd6; }
+.measurements dt { font-size: 14px; font-weight: 500; line-height: 1.42; color: #284448; }
+.measurements a { display: inline-flex; gap: 10px; align-items: baseline; font-size: clamp(27px, 3vw, 36px); line-height: 1.2; color: #115e58; letter-spacing: -.045em; font-weight: 600; }
+.scope { color: hsl(var(--muted)); font-size: 14px; line-height: 1.6; margin-top: 14px; }
+.activity { gap: 8px 36px; margin-top: 19px; padding-top: 16px; border-top: 1px solid hsl(var(--border)); }
+.activity a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: hsl(var(--accent)); font-size: 13px; font-weight: 600; padding-block: 6px; }
+.activity b { font-weight: 600; margin-right: 10px; overflow-wrap: anywhere; }
+.activity b[data-status="Failed"] { color: #9a421c; }
+.activity time { color: hsl(var(--muted)); font-weight: 450; white-space: nowrap; }
+section.decisions h2 { margin-bottom: 16px; }
+.decisions details { padding: 0 clamp(16px, 2.4vw, 28px); border: 1px solid hsl(var(--border)); border-radius: 12px; background: #fff; }
+.decisions details + details { margin-top: 12px; }
+.decisions summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 20px 0; color: hsl(var(--text)); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.32; letter-spacing: -.025em; font-weight: 600; cursor: pointer; }
+.decisions summary::-webkit-details-marker { display: none; }
+.decisions summary svg { color: hsl(var(--accent)); flex: none; }
+.decisions details[open] svg path:last-child { display: none; }
+.decisions details div { max-width: 76ch; padding-bottom: 22px; color: hsl(var(--muted)); font-size: 15px; line-height: 1.74; }
+.decisions p { margin-bottom: 12px; }
+.decisions strong { color: hsl(var(--text)); font-weight: 600; }
+@media (max-width: 700px) {
+  .brief, .measurements { grid-template-columns: 1fr; }
+  .brief { gap: 15px; padding-top: 15px; }
+  .brief dd { margin-top: 2px; }
+  .measurements > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; padding: 16px; }
+  .measurements > div + div { border-top: 1px solid #c7dbd6; border-left: 0; }
+  .measurements a { gap: 5px; font-size: clamp(21px, 5.8vw, 27px); }
+  .measurements dt { font-size: 13px; }
+  .shortcuts { display: grid; grid-template-columns: auto 1fr; gap: 0 20px; }
+  .activity { display: grid; gap: 2px; }
+  .activity a { justify-content: space-between; }
+  .heading { align-items: start; flex-direction: column; }
+  .actions a { padding-inline: 13px; }
+}
+@media (max-width: 370px) {
+  .shortcuts { font-size: 12px; gap: 0 12px; }
+}

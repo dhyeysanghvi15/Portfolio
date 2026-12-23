@@ -1,3 +1,6 @@
+import { projectNotes } from "@/data/project-notes";
+import { featured as studies } from "@/data/featured";
+import { isFeatured } from "./project-status";
 import { aegis, profile } from "@/data/profile";
 import { fetchRepositories, type Repository } from "./github-projects";
 
@@ -47,17 +50,22 @@ export function mergeProjects(repositories: Repository[]): Project[] {
     const source = { ...repo, homepage: repo.homepage ?? featured?.[4] };
     if (study) {
       remaining.delete(key);
-      return { ...study, repo: source };
+      return {
+        ...study, repo: source,
+        summary: isFeatured(study.slug) ? studies[study.slug].summary : study.summary
+      };
     }
     const stack = [...new Set([repo.language, ...repo.topics].filter((s): s is string => !!s))];
     return {
       repo: source,
       title: featured?.[1] || repo.name.replace(/[-_]+/g, " "),
-      summary: featured?.[2] || repo.description,
+      summary: projectNotes[repo.name]?.summary || featured?.[2] || repo.description,
       stack: featured?.[3] || stack
     };
   });
-  return [...projects, ...remaining.values()];
+  return [...projects, ...Array.from(remaining.values(), project =>
+    isFeatured(project.slug) ? { ...project, summary: studies[project.slug].summary } : project
+  )];
 }
 
 export async function getProjects() {

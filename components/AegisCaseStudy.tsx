@@ -1,3 +1,5 @@
+import { CaseIntro, ProjectResults, Decisions } from "./CaseEvidence";
+import { Investigation } from "./Investigation";
 import { Architecture } from "./Architecture";
 import { ProjectVideo } from "./ProjectVideo";
 import Link from "next/link";
@@ -57,18 +59,12 @@ export function AegisCaseStudy({ repo }: { repo?: Repository }) {
         </svg>
         All projects
       </Link>
-      <header className={styles.hero}>
-        <p className="eyebrow">Cloud security &amp; FinOps · Synthetic data</p>
-        <h1>Aegis</h1>
-        <p>{aegis.problem} I built Aegis to help an analyst decide which changes warrant intervention.</p>
-        {repo && <div className="button-row">
-          <a className="button-primary" href={repo.homepage ?? aegis.demo} target="_blank" rel="noopener noreferrer">Live demo</a>
-          <a className="button-secondary" href={repo.url} target="_blank" rel="noopener noreferrer">View on GitHub</a>
-        </div>}
-      </header>
-
-      <ProjectVideo slug={aegis.slug} />
+      <CaseIntro slug="aegis-cloud" repo={repo} />
+      <Investigation />
+      <ProjectResults slug="aegis-cloud" />
+      <Decisions slug="aegis-cloud" />
       <Architecture slug={aegis.slug} />
+      <ProjectVideo slug={aegis.slug} />
 
       <figure className={styles.chart}>
         <figcaption>
