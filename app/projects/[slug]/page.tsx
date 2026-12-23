@@ -1,3 +1,4 @@
+import { ProjectVideo } from "@/components/ProjectVideo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { aegis, profile } from "@/data/profile";
@@ -74,6 +75,7 @@ export default async function ProjectDetailPage({
 
       {listing?.repo && <ProjectLinks project={{ ...listing, slug: undefined }} />}
       <div className="mt-8 tag-row">{project.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
+      <ProjectVideo slug={project.slug} />
       {steps && (
         <section className="mt-10" aria-labelledby="flow">
           <h2 id="flow" className="text-xl font-semibold">How it works</h2>

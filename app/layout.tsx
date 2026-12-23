@@ -1,4 +1,5 @@
 import "./globals.css";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -47,12 +48,11 @@ export default function RootLayout({
       <body className="font-body">
         <ThemeProvider>
           <MotionSettingsProvider>
-
-
             <SkipLink />
             <Nav />
             {children}
             <Footer />
+            <SiteAnalytics />
           </MotionSettingsProvider>
         </ThemeProvider>
       </body>

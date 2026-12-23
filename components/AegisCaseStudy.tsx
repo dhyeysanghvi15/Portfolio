@@ -1,3 +1,4 @@
+import { ProjectVideo } from "./ProjectVideo";
 import Link from "next/link";
 import { aegis } from "@/data/profile";
 import type { Repository } from "@/lib/github-projects";
@@ -64,6 +65,8 @@ export function AegisCaseStudy({ repo }: { repo?: Repository }) {
           <a className="button-secondary" href={repo.url} target="_blank" rel="noopener noreferrer">View on GitHub</a>
         </div>}
       </header>
+
+      <ProjectVideo slug={aegis.slug} />
 
       <figure className={styles.chart}>
         <figcaption>

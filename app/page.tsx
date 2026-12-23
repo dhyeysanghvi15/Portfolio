@@ -1,3 +1,4 @@
+import { posts } from "./blog/posts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProjectGrid } from "@/components/ProjectCard";
@@ -84,6 +85,27 @@ export default function HomePage() {
         </div>
         <Link className="text-link inline-block mt-6" href="/skills">Explore my toolkit →</Link>
         <Link className="text-link inline-block mt-6 ml-6" href="/experience">Work history →</Link>
+      </section>
+
+      <section className="page-shell content-section" aria-labelledby="notes">
+        <div className="section-title-row">
+          <div>
+            <p className="eyebrow">From the blog</p>
+            <h2 id="notes">Engineering notes</h2>
+          </div>
+          <Link className="text-link" href="/blog">All articles →</Link>
+        </div>
+        <ul className="note-list">
+          {posts.slice(0, 3).map(post => (
+            <li key={post.slug}>
+              <Link href={`/blog/${post.slug}`}>
+                <span className="eyebrow">{post.category}</span>
+                <strong>{post.title}</strong>
+                <small>{post.minutes} min read <span aria-hidden="true">→</span></small>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="page-shell content-section" aria-labelledby="prior-work">

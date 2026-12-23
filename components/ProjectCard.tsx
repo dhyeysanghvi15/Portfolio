@@ -1,3 +1,4 @@
+import { VideoLink } from "./ProjectVideo";
 import Link from "next/link";
 import { aegis } from "@/data/profile";
 import { getProjects, owner, relay, type Project } from "@/lib/projects";
@@ -76,7 +77,10 @@ export function ProjectCard({ project }: { project: Project }) {
     <article className={`project-card ${styles.card} ${featured ? styles.featured : ""}`}>
       {featured && <AegisArtwork />}
       <div className="project-card-body">
-        <p className="eyebrow">{featured ? "Featured project" : slug ? "Case study" : repo?.name || "Public repository"}</p>
+        <div className="flex flex-wrap justify-between gap-2 items-center">
+          <p className="eyebrow">{featured ? "Featured project" : slug ? "Case study" : repo?.name || "Public repository"}</p>
+          <VideoLink slug={slug} />
+        </div>
         <h3>
           {slug ? <Link href={`/projects/${slug}`}>{title}</Link> : title}
         </h3>

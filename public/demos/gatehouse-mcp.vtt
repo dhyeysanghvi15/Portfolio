@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Can a retry issue the same $125 credit twice?
+
+00:00:04.000 --> 00:00:08.000
+The $125 request exceeds the automatic $50 limit.
+
+00:00:08.000 --> 00:00:12.000
+A senior reviewer approves it. $355 remains.
+
+00:00:12.000 --> 00:00:16.000
+Replay the same request ID after a lost response.
+
+00:00:16.000 --> 00:00:20.000
+The agent gets the saved result. The balance stays at $355.

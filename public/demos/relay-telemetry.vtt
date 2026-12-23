@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+What happens when a log consumer goes offline?
+
+00:00:04.000 --> 00:00:08.000
+The producer keeps sending events for 16 seconds.
+
+00:00:08.000 --> 00:00:12.000
+The queue peaks at 7,933 pending IDs.
+
+00:00:12.000 --> 00:00:16.000
+The worker restarts at 00:32 and catches up at 00:46.
+
+00:00:16.000 --> 00:00:20.000
+All 29,680 simulated events reach storage.
