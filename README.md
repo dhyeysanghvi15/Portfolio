@@ -51,11 +51,12 @@ increase rate limits. The feed remains scoped to the profile’s public reposito
 ```bash
 npm run lint
 npm run build
+npm run check:build
 npx playwright install chromium
 npm run test:site
 npm run check:links
 ```
 
-The production build runs the repository tests before compilation. After compilation, it checks generated routes, anchors, media, résumé links, social cards, RSS and the sitemap. The browser suite checks page layout at four widths, keyboard interaction, clipboard behavior and automated accessibility rules. Link checks contact only the public GitHub and GitHub Pages URLs associated with this account.
+Every production build checks the repository feed, navigation, résumé and project media before compilation. The quality workflow runs a separate check on the local Next.js build output for generated routes, anchors, media, résumé links, social cards, RSS and the sitemap. This check runs independently of Vercel’s packaging step. The browser suite checks page layout at four widths, keyboard interaction, clipboard behavior and automated accessibility rules. Link checks contact only the public GitHub and GitHub Pages URLs associated with this account.
 
 Use `npm start` to serve the production build. Vercel Web Analytics is limited to the production domains and skips visitors with Do Not Track or Global Privacy Control enabled.

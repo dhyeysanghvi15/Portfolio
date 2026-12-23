@@ -11,7 +11,7 @@
     "test:site": "playwright test",
     "check:links": "node tests/external-links.mjs",
     "prebuild": "npm test",
-    "postbuild": "node tests/links.mjs"
+    "check:build": "node tests/links.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
