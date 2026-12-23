@@ -185,8 +185,9 @@ export default function HomePage() {
             <p className="eyebrow">About me</p>
             <h2 id="about-title">From Doha to Tempe</h2>
             <p className={styles.bio}>
-              I grew up in Doha, Qatar, where I helped run student workshops through Toastmasters.
-              I moved to Tempe to study computer science and cybersecurity at Arizona State University.
+              I grew up in Doha, Qatar. In high school, I helped run a Toastmasters Gavel Club,
+              where I welcomed new members and organized workshops for a community of more than 75 students.
+              That’s where I learned to start with an example when I’m explaining something unfamiliar.
             </p>
             <svg className={styles.route} viewBox="0 0 350 116" fill="none" aria-hidden="true">
               <path d="M0 101H350M15 100V75H32V100M40 100V51L60 38V100M49 58V89M55 55V89M70 100C68 40 91 40 89 100M80 54V34M65 100H110M94 100V71H107V100" stroke="currentColor" strokeWidth="1.8" />
@@ -196,9 +197,23 @@ export default function HomePage() {
               <path d="M104 51Q173 -18 249 51" stroke="currentColor" strokeWidth="1.8" strokeDasharray="5 5" />
               <circle cx="104" cy="51" r="4" fill="currentColor" /><circle cx="249" cy="51" r="4" fill="currentColor" />
             </svg>
+            <p className={styles.bio}>
+              I moved to Tempe to study computer science at Arizona State University. I graduated in
+              May 2026 with a concentration in cybersecurity, a minor in mathematics and a certificate
+              in applied business data analytics.
+            </p>
+            <p className={styles.bio}>
+              My interests in backend engineering and security came together at Projacs. I helped
+              build a pipeline that let analysts search AWS activity logs from 12 regions in one place
+              and trace how a single event unfolded.
+            </p>
+            <div className={styles.links}>
+              <Link className="text-link" href="/education">Education <span aria-hidden="true">→</span></Link>
+              <Link className="text-link" href="/experience#toastmasters">Student leadership <span aria-hidden="true">→</span></Link>
+            </div>
           </div>
           <div className={styles.story}>
-            <h3>One of my best engineering lessons came from a job in HR.</h3>
+            <h3>What a job in HR taught me about security</h3>
             <p>
               At ASU, I wrote Python scripts to check more than 350 faculty profiles for duplicates.
               Helping colleagues work through errors taught me how little a label like “possible duplicate”
@@ -208,9 +223,20 @@ export default function HomePage() {
               I bring that lesson to cloud security. If I’m going to interrupt someone’s day
               with an alert, I owe them a clear explanation of what changed, why it matters and what to check next.
             </p>
+            <h3>How I work with a team</h3>
+            <p>
+              At CloudFountain, I work full-time on cloud security and AI integrations. When I test
+              a change, I want a teammate to be able to repeat the test without me in the room.
+              I document the request, the rule I expect to apply and what actually changed in Salesforce.
+            </p>
+            <p>
+              For example, if an AI agent refuses to advance a deal, did it follow its instructions
+              or did Salesforce block the update? I try the same change directly through the API.
+              That tells our team whether the rule would still hold if the agent behaved differently tomorrow.
+            </p>
             <div className={styles.links}>
               <Link className="text-link" href="/experience#asu">My work at ASU <span aria-hidden="true">→</span></Link>
-              <Link className="text-link" href="/experience#toastmasters">Student leadership <span aria-hidden="true">→</span></Link>
+              <Link className="text-link" href="/experience#cloudfountain">CloudFountain <span aria-hidden="true">→</span></Link>
             </div>
           </div>
         </div>
