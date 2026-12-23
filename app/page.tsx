@@ -179,11 +179,15 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="page-shell content-section" aria-labelledby="about">
+      <section id="about" className="page-shell content-section" aria-labelledby="about-title">
         <div className={styles.about}>
           <div>
             <p className="eyebrow">About me</p>
-            <h2 id="about">From Doha to Tempe</h2>
+            <h2 id="about-title">From Doha to Tempe</h2>
+            <p className={styles.bio}>
+              I grew up in Doha, Qatar, where I helped run student workshops through Toastmasters.
+              I moved to Tempe to study computer science and cybersecurity at Arizona State University.
+            </p>
             <svg className={styles.route} viewBox="0 0 350 116" fill="none" aria-hidden="true">
               <path d="M0 101H350M15 100V75H32V100M40 100V51L60 38V100M49 58V89M55 55V89M70 100C68 40 91 40 89 100M80 54V34M65 100H110M94 100V71H107V100" stroke="currentColor" strokeWidth="1.8" />
               <circle cx="281" cy="62" r="17" fill="#eab472" />
@@ -193,12 +197,20 @@ export default function HomePage() {
               <circle cx="104" cy="51" r="4" fill="currentColor" /><circle cx="249" cy="51" r="4" fill="currentColor" />
             </svg>
           </div>
-          <div>
-            <p>I grew up in Doha, Qatar, and moved to Arizona to study computer science at ASU. During my internship at Projacs, I worked with security logs from 12 regions. In Relay, I explore a question that comes up at that scale. If the event count looks right, how can you tell whether one record went missing and another arrived twice?</p>
-            <p>At Toastmasters, I helped organize workshops for a community of over 75 students. I bring the same approach to technical writing. I start with a concrete example, explain what went wrong and show how a teammate can reproduce the result.</p>
+          <div className={styles.story}>
+            <h3>One of my best engineering lessons came from a job in HR.</h3>
+            <p>
+              At ASU, I wrote Python scripts to check more than 350 faculty profiles for duplicates.
+              Helping colleagues work through errors taught me how little a label like “possible duplicate”
+              tells you. To make a decision, you need to see which details match and which don’t.
+            </p>
+            <p>
+              I bring that lesson to cloud security. If I’m going to interrupt someone’s day
+              with an alert, I owe them a clear explanation of what changed, why it matters and what to check next.
+            </p>
             <div className={styles.links}>
-              <Link className="text-link" href="/education">Education →</Link>
-              <Link className="text-link" href="/experience#toastmasters">Leadership →</Link>
+              <Link className="text-link" href="/experience#asu">My work at ASU <span aria-hidden="true">→</span></Link>
+              <Link className="text-link" href="/experience#toastmasters">Student leadership <span aria-hidden="true">→</span></Link>
             </div>
           </div>
         </div>
