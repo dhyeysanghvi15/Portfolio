@@ -1,3 +1,4 @@
+import { Architecture } from "./Architecture";
 import { ProjectVideo } from "./ProjectVideo";
 import Link from "next/link";
 import { aegis } from "@/data/profile";
@@ -67,6 +68,7 @@ export function AegisCaseStudy({ repo }: { repo?: Repository }) {
       </header>
 
       <ProjectVideo slug={aegis.slug} />
+      <Architecture slug={aegis.slug} />
 
       <figure className={styles.chart}>
         <figcaption>

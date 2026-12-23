@@ -28,7 +28,7 @@ export function VideoLink({ slug }: { slug?: string }) {
   if (!film) return null;
   return (
     <Link href={`/projects/${film.slug}#walkthrough`} className={styles.jump}
-      aria-label={`Watch the ${film.title} video, 20 seconds`}>
+      aria-label={`Video · 0:20 — ${film.title} walkthrough`}>
       <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
         <path d="M2 1v10l9-5z" />
       </svg>
@@ -59,7 +59,7 @@ export function ProjectVideo({ slug }: { slug: string }) {
           <summary>Read the transcript</summary>
           <p>{film.text}</p>
         </details>
-        <a href={path + ".mp4"} className="text-link">Open MP4 ↗</a>
+        <a href={path + ".mp4"} className="text-link">Open MP4 →</a>
       </div>
       {article && (
         <Link className={styles.article} href={`/blog/${article.slug}`}>

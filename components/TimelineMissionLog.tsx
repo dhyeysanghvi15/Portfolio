@@ -24,7 +24,7 @@ export function TimelineMissionLog({ items = profile.experience }: { items?: Exp
   const pathTransition = useMemo(
     () => ({
       duration: reducedMotion ? 0 : 1.2,
-      ease: "easeOut"
+      ease: "easeOut" as const
     }),
     [reducedMotion]
   );

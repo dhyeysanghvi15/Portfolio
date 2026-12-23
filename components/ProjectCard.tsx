@@ -1,3 +1,4 @@
+import { PipelineGraphic, CreditGraphic, PostureGraphic, CaseGraphic } from "./ProjectGraphics";
 import { VideoLink } from "./ProjectVideo";
 import Link from "next/link";
 import { aegis } from "@/data/profile";
@@ -18,9 +19,9 @@ export function ProjectLinks({ project }: { project: Project }) {
     <div className={styles.actions}>
       {slug && <Link href={`/projects/${slug}`} aria-label={`Read the ${title} case study`}>Case study →</Link>}
       {repo?.homepage && <a href={repo.homepage} target="_blank" rel="noopener noreferrer"
-        aria-label={`Open ${title} demo`}>{repo.name.toLowerCase() === "portfolio" ? "Live site" : "Live demo"} <ExternalIcon /></a>}
+        aria-label={`${repo.name.toLowerCase() === "portfolio" ? "Live site" : "Live demo"} for ${title}`}>{repo.name.toLowerCase() === "portfolio" ? "Live site" : "Live demo"} <ExternalIcon /></a>}
       {repo && <a href={repo.url} target="_blank" rel="noopener noreferrer"
-        aria-label={`View ${title} on GitHub`}>{repo.name.toLowerCase() === "portfolio" ? "Site source" : "GitHub"} <ExternalIcon /></a>}
+        aria-label={`${repo.name.toLowerCase() === "portfolio" ? "Site source on GitHub" : "GitHub"} for ${title}`}>{repo.name.toLowerCase() === "portfolio" ? "Site source" : "GitHub"} <ExternalIcon /></a>}
     </div>
   );
 }
@@ -76,6 +77,10 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className={`project-card ${styles.card} ${featured ? styles.featured : ""}`}>
       {featured && <AegisArtwork />}
+      {repo?.name === relay && <PipelineGraphic />}
+      {repo?.name === "gatehouse-mcp" && <CreditGraphic />}
+      {repo?.name === "cloudsentinel" && <PostureGraphic />}
+      {repo?.name === "autotriage-soar-dashboard" && <CaseGraphic />}
       <div className="project-card-body">
         <div className="flex flex-wrap justify-between gap-2 items-center">
           <p className="eyebrow">{featured ? "Featured project" : slug ? "Case study" : repo?.name || "Public repository"}</p>

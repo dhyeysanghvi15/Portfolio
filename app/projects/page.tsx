@@ -3,7 +3,16 @@ import { profile } from "@/data/profile";
 import { ProjectGrid } from "@/components/ProjectCard";
 import { PageIntro } from "@/components/PageIntro";
 
-export const metadata: Metadata = { title: "Projects | Dhyey Sanghvi", description: "Explore cloud investigations, audit log recovery, AI agent authorization and healthcare APIs through case studies and live demos." };
+const title = "Projects | Dhyey Sanghvi";
+const description = "Explore cloud investigations, audit log recovery and AI agent authorization through case studies and interactive demos.";
+const url = "https://dhyeysanghvi.com/projects";
+const images = ["/share/projects"];
+
+export const metadata: Metadata = {
+  title, description, alternates: { canonical: url },
+  openGraph: { title, description, url, images },
+  twitter: { title, description, images, card: "summary_large_image" }
+};
 export const revalidate = 300;
 
 export default function ProjectsPage() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useMotionSettings } from "@/components/MotionSettingsProvider";
 
@@ -10,9 +10,22 @@ const cursorLabels: Record<string, string> = {
   drag: "Drag"
 };
 
+const pointerQuery = "(pointer: fine)";
+
+function subscribeToPointer(onChange: () => void) {
+  const media = window.matchMedia(pointerQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
 export function CustomCursor() {
   const { reducedMotion } = useMotionSettings();
-  const [enabled, setEnabled] = useState(false);
+  const finePointer = useSyncExternalStore(
+    subscribeToPointer,
+    () => window.matchMedia(pointerQuery).matches,
+    () => false
+  );
+  const enabled = finePointer && !reducedMotion;
   const [variant, setVariant] = useState("default");
 
   const x = useMotionValue(-100);
@@ -21,9 +34,7 @@ export function CustomCursor() {
   const ringY = useSpring(y, { stiffness: 240, damping: 24 });
 
   useEffect(() => {
-    if (reducedMotion) return;
-    const media = window.matchMedia("(pointer: fine)");
-    setEnabled(media.matches);
+    if (!enabled) return;
 
     const handleMove = (event: MouseEvent) => {
       x.set(event.clientX - 4);
@@ -44,7 +55,7 @@ export function CustomCursor() {
       window.removeEventListener("mousemove", handleMove);
       window.removeEventListener("mouseover", handleOver);
     };
-  }, [reducedMotion, x, y]);
+  }, [enabled, x, y]);
 
   if (!enabled) return null;
 

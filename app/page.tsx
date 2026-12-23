@@ -1,3 +1,6 @@
+import { FaAws, FaSalesforce } from "react-icons/fa";
+import { SiApachekafka, SiDocker, SiGo, SiPostgresql, SiPython, SiReact } from "react-icons/si";
+import styles from "./home.module.css";
 import { posts } from "./blog/posts";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,13 +12,47 @@ export const revalidate = 300;
 
 const title = "Dhyey Sanghvi | Cloud security and backend engineering";
 const description =
-  "I test AI agents and Salesforce access controls at CloudFountain. Explore my work on cloud risk, audit logs and secure integrations.";
+  "I build APIs and security tools for cloud and AI systems. Explore my work at CloudFountain, AWS telemetry pipelines and interactive engineering case studies.";
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description, url: "https://dhyeysanghvi.com", siteName: profile.name, type: "website" },
-  twitter: { title, description, card: "summary_large_image" }
+  alternates: { canonical: "/", types: { "application/rss+xml": "/blog/feed.xml" } },
+  openGraph: { images: ["/share/portfolio"], title, description, url: "https://dhyeysanghvi.com", siteName: profile.name, type: "website" },
+  twitter: { images: ["/share/portfolio"], title, description, card: "summary_large_image" }
+};
+
+const tools = [
+  ["AWS", FaAws, "cloud-security"], ["Python", SiPython, "cloud-security"],
+  ["Go language", SiGo, "backend"], ["Kafka", SiApachekafka, "backend"],
+  ["PostgreSQL", SiPostgresql, "backend"], ["Docker", SiDocker, "detection"],
+  ["React", SiReact, "backend"], ["Salesforce", FaSalesforce, "ai-security"]
+] as const;
+
+const outcomes = [
+  ["1 TB+", "of security data processed", "Projacs · AWS pipeline", "/experience#projacs"],
+  ["40%", "less time to detect threats", "Projacs · Monitoring", "/experience#projacs"],
+  ["25,959", "IDs verified per second", "Relay · Single-host benchmark", "/projects/relay-telemetry#results"],
+  ["6 → 1", "parallel approvals, one credit", "Gatehouse · Transaction test", "/projects/gatehouse-mcp#results"]
+];
+
+const structured = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": "https://dhyeysanghvi.com/#site", url: "https://dhyeysanghvi.com/", name: profile.name },
+    {
+      "@type": "ProfilePage", url: "https://dhyeysanghvi.com/",
+      isPartOf: { "@id": "https://dhyeysanghvi.com/#site" },
+      mainEntity: {
+        "@type": "Person", name: profile.name, url: "https://dhyeysanghvi.com/",
+        sameAs: [profile.contact.github, profile.contact.linkedin],
+        alumniOf: { "@type": "CollegeOrUniversity", name: profile.education.school },
+        worksFor: { "@type": "Organization", name: "CloudFountain Inc." },
+        jobTitle: "Cybersecurity and AI Engineer Intern",
+        knowsAbout: ["Cloud security", "Backend engineering", "AI agent security", "Detection engineering"]
+      }
+    }
+  ]
 };
 
 const checks = [
@@ -35,25 +72,59 @@ const checks = [
 
 export default function HomePage() {
   const current = profile.experience.find(role => role.company === "CloudFountain Inc.")!;
-  const previous = profile.experience.find(role => role.company === "Projacs International")!;
   return (
     <main id="content">
-      <section className="home-hero page-shell" aria-labelledby="intro">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\u003c") }} />
+      <section className={`home-hero page-shell ${styles.hero}`} aria-labelledby="intro">
         <div>
           <p className="eyebrow">
-            <span className="status-dot" aria-hidden="true" /> Now at {current.company}
+            <span className="status-dot" aria-hidden="true" /> Open to full-time roles
           </p>
           <h1 id="intro">{profile.name}<span>Cloud security &amp; backend engineering</span></h1>
           <p className="hero-description">
-            I build APIs and security tools. At CloudFountain, I test which Salesforce records AI agents can access and whether business rules hold when an agent tries to update them.
+            I build APIs and tools that help teams investigate cloud activity and control what AI agents can change.
+            At CloudFountain, I test those controls in Salesforce.
+          </p>
+          <p className={styles.location}>
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" strokeWidth="1.8" fill="none" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.6" />
+            </svg>
+            Tempe, AZ · Open to relocation across the U.S.
           </p>
           <div className="button-row">
             <Link className="button-primary" href="/projects">Explore projects <span aria-hidden="true">→</span></Link>
-            <Link className="button-secondary" href="/resume">View résumé</Link>
+            <a className="button-secondary" href="/resume.pdf" download="Dhyey_Sanghvi_Resume.pdf">
+              Download résumé
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+                <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" />
+              </svg>
+            </a>
+            <Link className={`text-link ${styles.contact}`} href="/contact">Contact me <span aria-hidden="true">→</span></Link>
           </div>
-          <p className="hero-footnote">Tempe, AZ · Open to relocation across the U.S.</p>
+          <p className={styles.education}>ASU · B.S. Computer Science, 2026 <a href="#about">About me</a></p>
         </div>
         <StageExample />
+      </section>
+
+      <section className="page-shell" aria-label="Engineering results and tools">
+        <ul className={styles.outcomes}>
+          {outcomes.map(([value, label, source, href]) => (
+            <li key={value}>
+              <Link href={href}>
+                <strong>{value}</strong>
+                <span>{label}</span>
+                <small>{source} <span aria-hidden="true">→</span></small>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className={styles.stack} aria-label="Technologies linked to work examples">
+          {tools.map(([name, Icon, area]) => (
+            <li key={name}>
+              <Link href={`/skills#${area}`}><Icon aria-hidden="true" />{name}</Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="page-shell home-projects" aria-labelledby="projects">
@@ -70,7 +141,7 @@ export default function HomePage() {
       <section className="page-shell content-section" aria-labelledby="current-work">
         <div className="section-title-row">
           <div>
-            <p className="eyebrow">{current.company} · {current.dates.replace(" - ", " – ")}</p>
+            <p className="eyebrow">{current.company} · Full-time · {current.dates.replace(" - ", " – ")}</p>
             <h2 id="current-work">How I test a Salesforce integration</h2>
           </div>
         </div>
@@ -108,16 +179,28 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="page-shell content-section" aria-labelledby="prior-work">
-        <div className="proof-strip">
+      <section className="page-shell content-section" aria-labelledby="about">
+        <div className={styles.about}>
           <div>
-            <p className="eyebrow">Earlier experience</p>
-            <h2 id="prior-work">{previous.company}</h2>
-            <span>{previous.role} · 2024</span>
+            <p className="eyebrow">About me</p>
+            <h2 id="about">From Doha to Tempe</h2>
+            <svg className={styles.route} viewBox="0 0 350 116" fill="none" aria-hidden="true">
+              <path d="M0 101H350M15 100V75H32V100M40 100V51L60 38V100M49 58V89M55 55V89M70 100C68 40 91 40 89 100M80 54V34M65 100H110M94 100V71H107V100" stroke="currentColor" strokeWidth="1.8" />
+              <circle cx="281" cy="62" r="17" fill="#eab472" />
+              <path d="M211 101L249 76L263 84L300 65L344 101M242 101L272 89L279 92L296 82L325 101" fill="#e1eee9" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M320 100V51M310 62V71Q310 77 320 77M330 58V64Q330 70 320 70" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              <path d="M104 51Q173 -18 249 51" stroke="currentColor" strokeWidth="1.8" strokeDasharray="5 5" />
+              <circle cx="104" cy="51" r="4" fill="currentColor" /><circle cx="249" cy="51" r="4" fill="currentColor" />
+            </svg>
           </div>
-          <div><strong>1 TB+</strong><span>Security telemetry processed</span></div>
-          <div><strong>12</strong><span>Operating regions covered</span></div>
-          <div><strong>40%</strong><span>Reduction in threat detection time</span></div>
+          <div>
+            <p>I grew up in Doha, Qatar, and moved to Arizona to study computer science at ASU. During my internship at Projacs, I worked with security logs from 12 regions. In Relay, I explore a question that comes up at that scale. If the event count looks right, how can you tell whether one record went missing and another arrived twice?</p>
+            <p>At Toastmasters, I helped organize workshops for a community of over 75 students. I bring the same approach to technical writing. I start with a concrete example, explain what went wrong and show how a teammate can reproduce the result.</p>
+            <div className={styles.links}>
+              <Link className="text-link" href="/education">Education →</Link>
+              <Link className="text-link" href="/experience#toastmasters">Leadership →</Link>
+            </div>
+          </div>
         </div>
       </section>
 

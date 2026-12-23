@@ -1,5 +1,68 @@
 import type { Metadata } from "next";
-import { profile } from "@/data/profile";
+import { CareerEmail } from "@/components/CareerEmail";
 import { PageIntro } from "@/components/PageIntro";
-export const metadata: Metadata = { title: "Contact | Dhyey Sanghvi" };
-export default function ContactPage(){return <main id="content" className="page-shell"><PageIntro eyebrow="Contact" title="Let’s build something that matters." description="For security engineering opportunities, research, or collaboration, email is the best way to reach me."/><div className="contact-layout"><section className="contact-card"><p className="eyebrow">Start a conversation</p><h2>Say hello.</h2><a className="email-link" href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a><p className="text-muted">Tell me a little about your team, project, or the challenge you’re working on.</p><a className="button-primary" href={`mailto:${profile.contact.email}`}>Send an email ↗</a></section><section className="contact-card"><h2>Find me elsewhere</h2><a className="contact-row" href={profile.contact.linkedin}>LinkedIn <span>Professional background ↗</span></a><a className="contact-row" href={profile.contact.github}>GitHub <span>Code & projects ↗</span></a><a className="contact-row" href="tel:+16232069860">{profile.contact.phone}<span>Call ↗</span></a></section></div></main>;}
+import { profile } from "@/data/profile";
+import styles from "@/components/Career.module.css";
+
+const title = "Contact | Dhyey Sanghvi";
+const description =
+  "Contact me about full-time cloud security, security automation and backend engineering roles. I’m based in Tempe, Arizona and open to relocating across the United States.";
+const url = "https://dhyeysanghvi.com/contact";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { title, description, url, images: ["/share/contact"] },
+  twitter: { title, description, card: "summary_large_image", images: ["/share/contact"] }
+};
+
+const { email, phone, linkedin, github } = profile.contact;
+
+export default function ContactPage() {
+  return (
+    <main id="content" className="page-shell">
+      <PageIntro
+        eyebrow="Contact"
+        title="Get in touch"
+        description="I’m open to full-time roles in cloud security, security automation and backend engineering. A short email about the role and your team is the best way to reach me."
+      />
+      <div className={styles.contact}>
+        <section id="email" className={styles.emailPanel} aria-labelledby="contact-heading">
+          <h2 className="eyebrow" id="contact-heading">Email Dhyey</h2>
+          <CareerEmail email={email} />
+          <div className={styles.location}>
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none"
+              strokeWidth="1.6" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.6" />
+            </svg>
+            <div>
+              <p>Tempe, Arizona</p>
+              <p>Open to relocation across the United States</p>
+            </div>
+          </div>
+        </section>
+        <section className={styles.directory} aria-label="Résumé, profiles and phone">
+          <a href="/resume.pdf" download="Dhyey_Sanghvi_Resume.pdf">
+            <span>Download résumé</span>
+            <span>PDF · 2 pages</span>
+            <svg viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" fill="none"
+              strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" />
+            </svg>
+          </a>
+          <a href={linkedin}>
+            <span>LinkedIn</span><span>Professional profile</span><span aria-hidden="true">→</span>
+          </a>
+          <a href={github}>
+            <span>GitHub</span><span>Code and projects</span><span aria-hidden="true">→</span>
+          </a>
+          <a href={"tel:" + phone.replace(/[^+\d]/g, "")}>
+            <span>Phone</span><span>{phone}</span><span aria-hidden="true">→</span>
+          </a>
+        </section>
+      </div>
+    </main>
+  );
+}

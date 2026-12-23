@@ -9,16 +9,12 @@ export function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const inView = useInView(ref, { once: true });
   const [display, setDisplay] = useState(value);
+  const numeric = value.match(/([0-9]+\.?[0-9]*)/)?.[1];
 
   useEffect(() => {
-    if (!inView) return;
-    const match = value.match(/([0-9]+\.?[0-9]*)/);
-    if (!match) {
-      setDisplay(value);
-      return;
-    }
-    const number = Number(match[1]);
-    const suffix = value.replace(match[1], "");
+    if (!inView || !numeric) return;
+    const number = Number(numeric);
+    const suffix = value.replace(numeric, "");
     const controls = animate(0, number, {
       duration: 1.2,
       ease: "easeOut",
@@ -29,11 +25,11 @@ export function CountUp({ value }: { value: string }) {
     });
 
     return () => controls.stop();
-  }, [inView, value]);
+  }, [inView, value, numeric]);
 
   return (
     <motion.span ref={ref} className="text-sm text-text">
-      {display}
+      {inView && numeric ? display : value}
     </motion.span>
   );
 }

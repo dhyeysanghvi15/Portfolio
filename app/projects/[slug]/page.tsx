@@ -1,3 +1,4 @@
+import { Architecture } from "@/components/Architecture";
 import { ProjectVideo } from "@/components/ProjectVideo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,35 +13,31 @@ export function generateStaticParams() {
   return profile.projects.map((project) => ({ slug: project.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
-  const study = profile.projects.find(p => p.slug === params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const study = profile.projects.find(p => p.slug === slug);
   if (!study) return {};
-  if (study.slug !== aegis.slug) {
-    const title = `${study.title} | Engineering case study by ${profile.name}`;
-    const description = study.summary;
-    return { title, description, openGraph: { title, description, url: `https://dhyeysanghvi.com/projects/${study.slug}` }, twitter: { card: "summary", title, description } };
-  }
-  const title = "Aegis | Cloud cost and security case study by Dhyey Sanghvi";
-  const description = aegis.summary;
+  const url = `https://dhyeysanghvi.com/projects/${slug}`;
+  const title = slug === aegis.slug
+    ? "Aegis | Cloud cost and security case study by Dhyey Sanghvi"
+    : `${study.title} | Engineering case study by ${profile.name}`;
+  const description = study.summary;
+  const cover = covers[slug];
+  const images = cover ? [cover] : undefined;
   return {
-    title,
-    description,
-    openGraph: { title, description, url: `https://dhyeysanghvi.com/projects/${aegis.slug}` },
-    twitter: { card: "summary", title, description }
+    title, description, alternates: { canonical: url },
+    openGraph: { title, description, url, images },
+    twitter: { card: cover ? "summary_large_image" : "summary", title, description, images }
   };
 }
 
+const covers: Record<string, string> = {
+  "aegis-cloud": "/share/aegis-cloud",
+  "relay-telemetry": "/share/relay-telemetry",
+  "gatehouse-mcp": "/share/gatehouse-mcp"
+};
+
 const walkthroughs: Record<string, [string, string][]> = {
-  "relay-telemetry": [
-    ["Publish", "A Go producer sends events to Kafka. The source manifest records the expected IDs and destinations."],
-    ["Interrupt", "Pause the worker or fail a ClickHouse write. Check the backlog as the consumer falls behind."],
-    ["Reconcile", "Resume processing and compare stored IDs with the manifest. Look for duplicates, missing IDs and misrouted events."]
-  ],
-  "gatehouse-mcp": [
-    ["Request", "An MCP tool sends a request ID and action to FastAPI. Open Policy Agent evaluates the caller’s permissions."],
-    ["Review", "An independent reviewer approves a sensitive request. PostgreSQL records the outcome."],
-    ["Retry", "Repeat the request with the same ID. The gateway returns the recorded decision without applying the credit again."]
-  ],
   "eazy-route": [
     ["Schedule", "An appointment connects a clinician to a visit. The agency dashboard summarizes visit counts."],
     ["Route", "The routing service calculates trip distances between visits and makes mileage available to the agency API."],
@@ -51,9 +48,10 @@ const walkthroughs: Record<string, [string, string][]> = {
 export default async function ProjectDetailPage({
   params
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const project = profile.projects.find((item) => item.slug === params.slug);
+  const { slug } = await params;
+  const project = profile.projects.find((item) => item.slug === slug);
 
   if (!project) {
     notFound();
@@ -76,6 +74,7 @@ export default async function ProjectDetailPage({
       {listing?.repo && <ProjectLinks project={{ ...listing, slug: undefined }} />}
       <div className="mt-8 tag-row">{project.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
       <ProjectVideo slug={project.slug} />
+      {(slug === "relay-telemetry" || slug === "gatehouse-mcp") && <Architecture slug={slug} />}
       {steps && (
         <section className="mt-10" aria-labelledby="flow">
           <h2 id="flow" className="text-xl font-semibold">How it works</h2>
@@ -108,7 +107,7 @@ export default async function ProjectDetailPage({
           <p className="mt-3 text-sm text-muted">{project.security}</p>
         </section>
         <section className="glass rounded-2xl border border-border p-6">
-          <h2 className="text-xl font-semibold">Results</h2>
+          <h2 id={evidence ? "results" : undefined} className="text-xl font-semibold">Results</h2>
           <p className="mt-3 text-sm text-muted">{project.results}</p>
           {listing?.repo && evidence && (
             <a className="text-link inline-block mt-4" href={`${listing.repo.url}/${evidence}`}>
@@ -131,7 +130,7 @@ export default async function ProjectDetailPage({
           <Link className="text-link" href="/contact">Discuss this project →</Link>
         </nav>
         <section className="glass rounded-2xl border border-border p-6">
-          <h2 className="text-xl font-semibold">What I'd improve next</h2>
+          <h2 className="text-xl font-semibold">What I&apos;d improve next</h2>
           <p className="mt-3 text-sm text-muted">{project.next}</p>
         </section>
       </div>

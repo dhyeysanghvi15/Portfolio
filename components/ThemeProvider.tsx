@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 const themes = ["neon", "minimal", "solarized"] as const;
 export type ThemeName = (typeof themes)[number];
@@ -12,30 +12,39 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<ThemeName>("neon");
+const subscribe = () => () => {};
 
-  useEffect(() => {
+function readPreference(): ThemeName {
+  try {
     const stored = window.localStorage.getItem("theme") as ThemeName | null;
-    if (stored && themes.includes(stored)) {
-      setTheme(stored);
-      document.documentElement.dataset.theme = stored;
-      return;
-    }
-    document.documentElement.dataset.theme = "neon";
-  }, []);
+    return stored && themes.includes(stored) ? stored : "neon";
+  } catch {
+    return "neon";
+  }
+}
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const saved = useSyncExternalStore(subscribe, readPreference, (): ThemeName => "neon");
+  const [choice, setTheme] = useState<ThemeName>();
+  const theme = choice ?? saved;
 
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add("theme-transition");
     root.dataset.theme = theme;
-    window.localStorage.setItem("theme", theme);
+    if (choice) {
+      try {
+        window.localStorage.setItem("theme", choice);
+      } catch {
+        // Keep the preference in memory when browser storage is unavailable.
+      }
+    }
     const timeout = window.setTimeout(() => {
       root.classList.remove("theme-transition");
     }, 500);
 
     return () => window.clearTimeout(timeout);
-  }, [theme]);
+  }, [theme, choice]);
 
   const value = useMemo(() => ({ theme, setTheme }), [theme]);
 

@@ -5,7 +5,8 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState
+  useState,
+  useSyncExternalStore
 } from "react";
 import { useReducedMotion } from "framer-motion";
 
@@ -28,26 +29,36 @@ type MotionSettingsValue = {
 
 const MotionSettingsContext = createContext<MotionSettingsValue | null>(null);
 
+const subscribe = () => () => {};
+
+function readPreference(): MotionIntensity {
+  try {
+    const stored = window.localStorage.getItem("motion-intensity") as MotionIntensity | null;
+    return stored && Object.hasOwn(intensityMap, stored) ? stored : "standard";
+  } catch {
+    return "standard";
+  }
+}
+
 export function MotionSettingsProvider({ children }: { children: React.ReactNode }) {
   const prefersReducedMotion = useReducedMotion();
-  const [intensity, setIntensity] = useState<MotionIntensity>("standard");
+  const saved = useSyncExternalStore(subscribe, readPreference, (): MotionIntensity => "standard");
+  const [choice, setIntensity] = useState<MotionIntensity>();
+  const intensity = choice ?? saved;
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("motion-intensity") as MotionIntensity | null;
-    if (stored && intensityMap[stored]) {
-      setIntensity(stored);
-      return;
+    if (choice) {
+      try {
+        window.localStorage.setItem("motion-intensity", choice);
+      } catch {
+        // Keep the preference in memory when browser storage is unavailable.
+      }
     }
-    setIntensity("standard");
-  }, []);
-
-  useEffect(() => {
-    window.localStorage.setItem("motion-intensity", intensity);
     const settings = intensityMap[intensity];
     document.documentElement.style.setProperty("--motion-distance", `${settings.distance}px`);
     document.documentElement.style.setProperty("--motion-scale", `${settings.scale}`);
     document.documentElement.style.setProperty("--motion-density", `${settings.density}`);
-  }, [intensity]);
+  }, [intensity, choice]);
 
   const value = useMemo(() => {
     const settings = intensityMap[intensity];

@@ -10,6 +10,7 @@ export function Footer() {
           <p>Cloud security and backend engineering</p>
         </div>
         <div className="footer-links">
+          <Link href="/#about">About me</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/resume">Résumé</Link>
           <a href={profile.contact.linkedin}>LinkedIn</a>
