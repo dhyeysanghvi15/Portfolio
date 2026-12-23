@@ -6,7 +6,7 @@ import { profile } from "@/data/profile";
 
 export const revalidate = 300;
 
-const title = "Dhyey Sanghvi | Cloud security and AI engineering";
+const title = "Dhyey Sanghvi | Cloud security and backend engineering";
 const description =
   "I test AI agents and Salesforce access controls at CloudFountain. Explore my work on cloud risk, audit logs and secure integrations.";
 
@@ -42,16 +42,15 @@ export default function HomePage() {
           <p className="eyebrow">
             <span className="status-dot" aria-hidden="true" /> Now at {current.company}
           </p>
-          <h1 id="intro">I test what AI agents <span>can read and change.</span></h1>
+          <h1 id="intro">{profile.name}<span>Cloud security &amp; backend engineering</span></h1>
           <p className="hero-description">
-            I’m {profile.name}, a {current.role}. I review cloud access
-            and test whether AI agents follow the same Salesforce rules as human users.
+            I build APIs and security tools. At CloudFountain, I test which Salesforce records AI agents can access and whether business rules hold when an agent tries to update them.
           </p>
           <div className="button-row">
             <Link className="button-primary" href="/projects">Explore projects <span aria-hidden="true">→</span></Link>
-            <Link className="button-secondary" href="/experience">View experience</Link>
+            <Link className="button-secondary" href="/resume">View résumé</Link>
           </div>
-          <p className="hero-footnote">{profile.education.degree} · {profile.education.school}, 2026</p>
+          <p className="hero-footnote">Tempe, AZ · Open to relocation across the U.S.</p>
         </div>
         <StageExample />
       </section>
@@ -59,8 +58,8 @@ export default function HomePage() {
       <section className="page-shell home-projects" aria-labelledby="projects">
         <div className="section-title-row">
           <div>
-            <p className="eyebrow">Independent projects</p>
-            <h2 id="projects">What I’m building</h2>
+            <p className="eyebrow">Selected work</p>
+            <h2 id="projects">Engineering case studies</h2>
           </div>
           <Link className="text-link" href="/projects">All projects →</Link>
         </div>
@@ -84,6 +83,7 @@ export default function HomePage() {
           ))}
         </div>
         <Link className="text-link inline-block mt-6" href="/skills">Explore my toolkit →</Link>
+        <Link className="text-link inline-block mt-6 ml-6" href="/experience">Work history →</Link>
       </section>
 
       <section className="page-shell content-section" aria-labelledby="prior-work">
@@ -94,7 +94,7 @@ export default function HomePage() {
             <span>{previous.role} · 2024</span>
           </div>
           <div><strong>1 TB+</strong><span>Security telemetry processed</span></div>
-          <div><strong>12</strong><span>AWS regions monitored</span></div>
+          <div><strong>12</strong><span>Operating regions covered</span></div>
           <div><strong>40%</strong><span>Reduction in threat detection time</span></div>
         </div>
       </section>
@@ -103,8 +103,8 @@ export default function HomePage() {
         <div className="contact-banner">
           <div>
             <p className="eyebrow">Let’s connect</p>
-            <h2>Have a security challenge in mind?</h2>
-            <p>Let’s talk about how I can contribute to your team.</p>
+            <h2>Hiring for your engineering team?</h2>
+            <p>I’m looking for full-time roles in cloud security, security automation and backend development.</p>
           </div>
           <Link className="button-primary" href="/contact">Start a conversation <span aria-hidden="true">→</span></Link>
         </div>

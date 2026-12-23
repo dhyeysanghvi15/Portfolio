@@ -33,7 +33,7 @@ export const profile = {
     dates: "Aug 2022 - May 2026",
     graduation: "May 2026",
     minor: "Mathematics",
-    certificate: "Business Data Analytics",
+    certificate: "Applied Business Data Analytics",
     activities:
       "Activities and societies: CodeDevils, Software Developers Association, Scholars of Physical Mathematics at ASU",
     skills: [
@@ -51,7 +51,7 @@ export const profile = {
   },
   stats: [
     { label: "Telemetry processed", value: "1TB+" },
-    { label: "Cloud regions monitored", value: "12" },
+    { label: "Operating regions covered", value: "12" },
     { label: "Enterprise users supported", value: "100+" },
     { label: "Daily log volume", value: "50GB+" }
   ],
@@ -92,7 +92,7 @@ export const profile = {
       highlights: [
         "Airflow ETL in Python/PostgreSQL handled 1TB+ telemetry; latency cut from 2s to 300ms.",
         "Zero-trust data lake on AWS S3/IAM/KMS with encryption-at-rest, access logging, and compliance for 100+ enterprise users.",
-        "CloudTrail to Elasticsearch anomaly detection across 12 regions; detection time reduced by 40%.",
+        "CloudTrail to Elasticsearch anomaly detection across 12 operating regions. Detection time reduced by 40%.",
         "Python log normalization for SIEM ingestion improved alert accuracy; triage time reduced by 35%."
       ],
       metrics: ["1TB+ telemetry", "2s -> 300ms", "12 regions", "40% faster detection"]
@@ -161,6 +161,72 @@ export const profile = {
   ],
   projects: [
     aegis,
+    {
+      "slug": "relay-telemetry",
+      "title": "Relay",
+      "summary": "Can 10,000 stored rows hide a missing audit event? Relay checks each event ID and destination after a pipeline failure.",
+      "stack": [
+        "Go",
+        "Kafka",
+        "ClickHouse",
+        "Prometheus",
+        "Grafana"
+      ],
+      "problem": "A duplicate can replace a missing record without changing the total count. For an audit trail, that missing event could be a permission change.",
+      "approach": "I recorded the expected destination for each source ID, then compared the manifest with ClickHouse after pausing a consumer or interrupting a write.",
+      "security": "A replay should leave evidence of duplicates and missing events. Comparing IDs also reveals records that landed in the wrong destination.",
+      "results": "One worker verified a median of 25,959 IDs per second across three single-host runs of 100,000 synthetic IDs each. The measurement spans publication through reconciliation. The browser demo is a separate simulation.",
+      "metrics": [
+        "3 runs",
+        "100,000 IDs per run",
+        "Single host"
+      ],
+      "next": "Test multiple workers across separate hosts and measure how long the oldest pending event waits during recovery."
+    },
+    {
+      "slug": "gatehouse-mcp",
+      "title": "Gatehouse",
+      "summary": "A customer credit is approved, but the connection drops. Gatehouse lets an AI agent retry without issuing a second credit.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Open Policy Agent",
+        "MCP"
+      ],
+      "problem": "A support agent requests a $125 credit. Losing the response leaves it unable to tell whether the action succeeded.",
+      "approach": "I put a FastAPI gateway between agent tools and the database. It checks identity and policy, then uses the request ID to look up the original decision when a caller retries.",
+      "security": "A separate reviewer approves sensitive changes. The agent has no tool for approving its own requests.",
+      "results": "In the repository’s transaction test, six concurrent approvals for the same request produced one credit. The sandbox lets you explore that workflow without moving money.",
+      "metrics": [
+        "6 concurrent approvals",
+        "1 credit in the test"
+      ],
+      "next": "Test the same retry behavior against an external payment provider with its own idempotency window."
+    },
+    {
+      "slug": "eazy-route",
+      "title": "Eazy Route",
+      "summary": "I led backend work on routing, mileage and agency dashboards for a mobile clinician scheduling app in a four-person ASU capstone.",
+      "stack": [
+        "Node.js",
+        "PostgreSQL",
+        "AWS EC2",
+        "Docker",
+        "Express",
+        "Prisma"
+      ],
+      "problem": "Mobile clinicians need a daily route between patient visits. Agency staff need to reconcile those visits with mileage and reimbursement reports.",
+      "approach": "I built APIs for agency dashboards, trip totals and mileage reporting. I also worked on appointment records and messaging, tested endpoints in Postman and deployed services with Docker on EC2.",
+      "security": "I used authenticated service requests for messaging. This case study omits patient details and sponsor data.",
+      "results": "I corrected visit counts and remaining-visit calculations, then checked trip totals and distance against test appointments. Our team demonstrated changes to Evolve HealthTech Solutions and used feedback to refine the next sprint.",
+      "metrics": [
+        "ASU capstone",
+        "4-person team",
+        "May 2026"
+      ],
+      "next": "Add regression tests for rescheduled visits and changes to mileage totals across reporting periods."
+    },
     {
       title: "Healthcare Automation System",
       slug: "healthcare-automation-system",

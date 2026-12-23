@@ -15,7 +15,7 @@ export function ProjectLinks({ project }: { project: Project }) {
   const { slug, repo, title } = project;
   return (
     <div className={styles.actions}>
-      {slug && <Link href={`/projects/${slug}`}>Case study →</Link>}
+      {slug && <Link href={`/projects/${slug}`} aria-label={`Read the ${title} case study`}>Case study →</Link>}
       {repo?.homepage && <a href={repo.homepage} target="_blank" rel="noopener noreferrer"
         aria-label={`Open ${title} demo`}>{repo.name.toLowerCase() === "portfolio" ? "Live site" : "Live demo"} <ExternalIcon /></a>}
       {repo && <a href={repo.url} target="_blank" rel="noopener noreferrer"
@@ -90,6 +90,18 @@ export function ProjectCard({ project }: { project: Project }) {
 
 export async function ProjectGrid({ preview = false }: { preview?: boolean }) {
   const { projects, fallback } = await getProjects();
+  // Keep the homepage independent of repository push dates and GitHub outages.
+  if (preview) {
+    const picks = [aegis.slug, relay, "gatehouse-mcp", "eazy-route"];
+    return (
+      <div className={`project-grid ${styles.grid}`}>
+        {picks.map(slug => {
+          const study = projects.find(p => p.slug === slug);
+          return study ? <ProjectCard key={slug} project={study} /> : null;
+        })}
+      </div>
+    );
+  }
   const spotlight = projects.find(p => p.repo?.name === aegis.slug);
   const rest = projects.filter(p => p !== spotlight && p.repo);
   // Keep Relay beside Aegis, then preserve recency, with profile and site source last.
@@ -100,14 +112,14 @@ export async function ProjectGrid({ preview = false }: { preview?: boolean }) {
   const count = rest.length + Number(!!spotlight);
   return (
     <>
-      {!preview && <h2 className={styles.count}>{count} public {count === 1 ? "repository" : "repositories"}</h2>}
+      {<h2 className={styles.count}>{count} public {count === 1 ? "repository" : "repositories"}</h2>}
       <div className={`project-grid ${styles.grid}`}>
         {spotlight && <ProjectCard project={spotlight} />}
-        {(preview ? rest.slice(0, 3) : rest).map(p =>
+        {rest.map(p =>
           <ProjectCard key={p.repo?.url ?? p.slug} project={p} />
         )}
       </div>
-      {!preview && !!studies.length && (
+      {!!studies.length && (
         <section className={styles.studies}>
           <h2 className={styles.count}>Additional case studies</h2>
           <div className="project-grid">

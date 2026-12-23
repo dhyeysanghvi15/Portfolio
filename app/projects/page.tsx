@@ -3,7 +3,7 @@ import { profile } from "@/data/profile";
 import { ProjectGrid } from "@/components/ProjectCard";
 import { PageIntro } from "@/components/PageIntro";
 
-export const metadata: Metadata = { title: "Projects | Dhyey Sanghvi" };
+export const metadata: Metadata = { title: "Projects | Dhyey Sanghvi", description: "Explore cloud investigations, audit log recovery, AI agent authorization and healthcare APIs through case studies and live demos." };
 export const revalidate = 300;
 
 export default function ProjectsPage() {
