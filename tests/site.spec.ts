@@ -120,20 +120,26 @@ for (const width of [360, 1280]) {
     for (const wrong of ["Reverse the capacity change", "Report a confirmed intrusion"]) {
       await press(wrong);
       await expect(panel.getByText("Review the evidence")).toBeVisible();
+      await expect(panel.locator("h3[tabindex]")).toBeFocused();
       await press("Try again");
+      await expect(panel.getByRole("heading", { name: "What would you do first?" })).toBeFocused();
     }
     await press("Reconstruct the audit trail");
     await expect(panel.getByRole("status")).toContainText("1 of 2 resolved");
     await press("Review Harbor Archive");
+    await expect(panel.getByRole("radio").last()).toBeFocused();
     for (const wrong of ["Monitor the next bill", "Report a confirmed download"]) {
       await press(wrong);
       await expect(panel.getByText("Review the evidence")).toBeVisible();
+      await expect(panel.locator("h3[tabindex]")).toBeFocused();
       await press("Try again");
+      await expect(panel.getByRole("heading", { name: "What would you do first?" })).toBeFocused();
     }
     await press("Restrict the external reader");
     await expect(panel.getByRole("status")).toContainText("2 of 2 resolved");
     await press("Replay investigation");
     await expect(panel.getByRole("status")).toContainText("0 of 2 resolved");
     await expect(panel.getByRole("radio").first()).toBeChecked();
+    await expect(panel.getByRole("radio").first()).toBeFocused();
   });
 }

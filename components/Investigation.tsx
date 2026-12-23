@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import styles from "./Investigation.module.css";
 
 // Two synthetic cases from aegis-cloud/web/public/snapshot.json.
@@ -90,6 +90,17 @@ export function Investigation() {
   const [answers, setAnswers] = useState<(number | null)[]>([null, null]);
   const casePicker = useRef<HTMLFieldSetElement>(null);
   const response = useRef<HTMLDivElement>(null);
+  const nextFocus = useRef<"case" | "response" | null>(null);
+
+  // Move focus in the same commit that replaces the active control. A queued
+  // frame could steal focus after the visitor has already navigated onward.
+  useLayoutEffect(() => {
+    const target = nextFocus.current;
+    nextFocus.current = null;
+    if (target === "case") casePicker.current?.querySelector<HTMLInputElement>(":checked")?.focus();
+    if (target === "response") response.current?.querySelector("h3")?.focus();
+  }, [active, answers]);
+
   const current = cases[active];
   const other = 1 - active;
   const chosen = answers[active];
@@ -98,16 +109,15 @@ export function Investigation() {
   const count = solved.filter(Boolean).length;
 
   function answer(value: number | null) {
+    nextFocus.current = "response";
     setAnswers(previous => previous.map((entry, i) => i === active ? value : entry));
-    // The clicked button is replaced by feedback or a fresh set of choices.
-    requestAnimationFrame(() => response.current?.querySelector("h3")?.focus());
   }
 
   function advance() {
+    nextFocus.current = "case";
     const next = count === cases.length ? 0 : other;
     if (count === cases.length) setAnswers([null, null]);
     setActive(next);
-    requestAnimationFrame(() => casePicker.current?.querySelector<HTMLInputElement>(":checked")?.focus());
   }
 
   return (
